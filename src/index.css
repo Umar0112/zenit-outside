@@ -1,0 +1,136 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+@layer base {
+  :root {
+    --background: 220 20% 14%;
+    --foreground: 210 20% 92%;
+
+    --card: 220 18% 18%;
+    --card-foreground: 210 20% 92%;
+
+    --popover: 220 18% 20%;
+    --popover-foreground: 210 20% 92%;
+
+    --primary: 30 85% 55%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 220 16% 22%;
+    --secondary-foreground: 210 20% 85%;
+
+    --muted: 220 14% 20%;
+    --muted-foreground: 215 12% 55%;
+
+    --accent: 30 85% 55%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 65% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 14% 25%;
+    --input: 220 14% 25%;
+    --ring: 30 85% 55%;
+
+    --radius: 0.5rem;
+
+    --sidebar-background: 222 22% 10%;
+    --sidebar-foreground: 210 15% 70%;
+    --sidebar-primary: 30 85% 55%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 222 18% 16%;
+    --sidebar-accent-foreground: 210 20% 92%;
+    --sidebar-border: 220 14% 18%;
+    --sidebar-ring: 30 85% 55%;
+
+    --success: 145 60% 42%;
+    --success-foreground: 0 0% 100%;
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 100%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Inter', sans-serif;
+  }
+}
+
+/* Tiptap editor styles */
+.tiptap {
+  outline: none;
+  min-height: 400px;
+  padding: 1.5rem;
+  color: hsl(var(--foreground));
+}
+
+.tiptap p {
+  margin-bottom: 0.75rem;
+}
+
+.tiptap h1 { font-size: 2rem; font-weight: 700; margin-bottom: 1rem; }
+.tiptap h2 { font-size: 1.5rem; font-weight: 600; margin-bottom: 0.75rem; }
+.tiptap h3 { font-size: 1.25rem; font-weight: 600; margin-bottom: 0.5rem; }
+
+.tiptap ul, .tiptap ol {
+  padding-left: 1.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.tiptap ul { list-style-type: disc; }
+.tiptap ol { list-style-type: decimal; }
+
+.tiptap blockquote {
+  border-left: 3px solid hsl(var(--primary));
+  padding-left: 1rem;
+  margin-left: 0;
+  margin-bottom: 0.75rem;
+  color: hsl(var(--muted-foreground));
+}
+
+.tiptap hr {
+  border-color: hsl(var(--border));
+  margin: 1.5rem 0;
+}
+
+.tiptap a {
+  color: hsl(var(--primary));
+  text-decoration: underline;
+}
+
+.tiptap img {
+  max-width: 100%;
+  border-radius: var(--radius);
+  margin: 0.75rem 0;
+}
+
+.tiptap [style*="display: flex"] {
+  width: 100%;
+}
+
+.tiptap code {
+  background: hsl(var(--muted));
+  padding: 0.2rem 0.4rem;
+  border-radius: 0.25rem;
+  font-size: 0.875rem;
+}
+
+.tiptap pre {
+  background: hsl(var(--muted));
+  padding: 1rem;
+  border-radius: var(--radius);
+  margin-bottom: 0.75rem;
+  overflow-x: auto;
+}
+
+.tiptap pre code {
+  background: none;
+  padding: 0;
+}
