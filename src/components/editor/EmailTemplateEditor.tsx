@@ -88,18 +88,18 @@ const saveEmailTemplate = async (e: React.FormEvent) => {
 
     console.log("Template saved:", data);
 
-    toast({
-      title: "Success",
-      description: "Email template saved successfully!",
-    });
+    // toast({
+    //   title: "Success",
+    //   description: "Email template saved successfully!",
+    // });
 
   } catch (error) {
     console.error("Failed to create template:", error);
 
-    toast({
-      title: "Error",
-      description: "Something went wrong!",
-    });
+    // toast({
+    //   title: "Error",
+    //   description: "Something went wrong!",
+    // });
   }
 };
 
