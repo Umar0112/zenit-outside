@@ -47,9 +47,9 @@ const EmailTemplateEditor = () => {
       Link.configure({ openOnClick: false }),
     ],
     content: defaultContent,
-    onUpdate: ({ editor }) => {
-      setHtml(editor.getHTML());
-    },
+    // onUpdate: ({ editor }) => {
+    //   setHtml(editor.getHTML());
+    // },
     onCreate: ({ editor }) => {
       setHtml(editor.getHTML());
     },
@@ -72,7 +72,7 @@ const saveEmailTemplate = async (e: React.FormEvent) => {
     const token = params.get("token");
     const body = {
       name: "html test",
-      html: defaultContent,
+     html: editor.getHTML(),
     };
 
     const res = await fetch("https://zenit.sixlogs.io/api/mailchimp/templates", {
@@ -87,7 +87,10 @@ const saveEmailTemplate = async (e: React.FormEvent) => {
     const data = await res.json();
 
     console.log("Template saved:", data);
+   setHtml(editor.getHTML());
 
+    // ✅ Show preview panel
+    setShowPreview(true);
     // toast({
     //   title: "Success",
     //   description: "Email template saved successfully!",
